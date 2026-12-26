@@ -1,0 +1,123 @@
+3D ODA PROMPT'U
+Hazırlayan: Beyza Zengin (beyza.me)
+
+NASIL KULLANILIR
+1. Bilgisayarında boş bir klasör aç, Claude Code'u o klasörde başlat.
+2. Model olarak Claude Opus 5.6'yı seç.
+3. Aşağıdaki çizginin altındaki her şeyi kopyalayıp yapıştır.
+4. Claude indirme için izin isteyecek, onayla.
+5. İlk sonuç birebir aynı çıkmayabilir. Beğenmediğin yeri normal cümleyle yaz: "duvar daha açık olsun", "koltuk pencereye yaklaşsın" gibi.
+Kendine göre değiştirmek istersen: duvar rengi, eşya listesi ve tablolar en kolay yerler.
+
+======================================================
+
+Bana tarayıcıda açılan, fotoğraf gibi duran, elimle çevirebildiğim ve içine girebildiğim bir 3D oda yap. Video ya da hazır görsel değil, gerçek zamanlı çalışan bir sahne olsun. Aşağıdaki tarifi uygula, bitince ekran görüntüsü alıp kendin kontrol et.
+
+# 1. ARAÇLAR
+- three.js 0.188 (WebGLRenderer), GLTFLoader, RoundedBoxGeometry, mergeGeometries.
+- Tek dosyaya paketlemek için esbuild.
+- Ekran görüntüsüyle kontrol için playwright-core ve bilgisayarda kurulu Chrome.
+- Bir araç eksikse kurmadan önce bana sor.
+
+# 2. İNDİRİLECEKLER (Poly Haven, CC0, ücretsiz)
+Dosya adreslerini https://api.polyhaven.com/files/<ad> adresinden al. Yalnızca dl.polyhaven.org'dan indir, her dosyayı API'nin verdiği md5 ile doğrula. İndirmeden önce listeyi ve toplam boyutu bana göster, onayımı bekle.
+
+Modeller (glTF, 2k doku):
+mid_century_lounge_chair, Ottoman_01, modern_arm_chair_01, coffee_table_round_01, modern_wooden_cabinet, wooden_bookshelf_worn, modern_ceiling_lamp_01, throw_pillows_01, potted_plant_01, potted_plant_02, potted_plant_04, pachira_aquatica_01, calathea_orbifolia_01, ceramic_vase_01, ceramic_vase_03, book_encyclopedia_set_01, Camera_01, wicker_basket_01, wooden_bowl_01
+
+Dokular (1k jpg):
+- herringbone_parquet: renk + normal + pürüz (zemin)
+- walnut_veneer: renk + normal (çerçeve)
+- oak_veneer_01: renk (çerçeve)
+- painted_plaster_wall: normal (duvar)
+- rough_linen: normal (perde)
+- wool_boucle: normal (yastık)
+- clay_plaster: normal (büyük saksı)
+
+# 3. ODANIN ÖLÇÜLERİ
+Birim metre. Zeminin ortası (0,0,0), y yukarı.
+- Oda 4,8 x 4,4 m, tavan 2,9 m. x: -2,4 ile 2,4 arası, z: -2,2 ile 2,2 arası.
+- Maket gibi kesit: sadece arka duvar (z=-2,2) ve sol duvar (x=-2,4) var. Sağ ve ön taraf açık, dışarıdan içi görünsün. Duvar kalınlığı 0,16 m, kesit yüzeyi açık bej.
+- Arka duvar kiremit rengi #c08a74, sol duvar krem #e6d9ca. İkisinde de hafif kireç boya lekeleri (canvas ile çiz) ve sıva normal haritası (güç 0,35), roughness 0,93.
+- Zemin balıksırtı parke, renk çarpanı #d9c8b4.
+- 11 cm beyaz süpürgelik ve tavan kenarında ince korniş.
+
+Pencereler (sol duvarda, gerçek delik olarak aç):
+- İki uzun pencere: z -1,52 / -0,42 ve z 0,12 / 1,22. Yükseklik 0,42 ile 2,46 arası.
+- Siyah ince metal çerçeve, 3 sütun x 5 sıra bölme, beyaz iç denizlik.
+- Dışarısı: bulanık gökyüzü ve ağaç manzarası, canvas ile çiz. Gündüz, gün batımı ve gece için ayrı. Gecede uzakta sıcak şehir ışıkları olsun.
+- Pirinç korniş borusu (y=2,70) ve üç parça krem keten perde. Kıvrımları sinüsle ver, zemine kadar insin.
+
+# 4. EŞYALARIN YERİ (x, y, z, dönüş radyan, ölçek)
+- modern_wooden_cabinet: -0,62, 0, -1,88 (konsol, üst yüzeyi y=0,68)
+- wooden_bookshelf_worn: 1,56, 0, -1,89 (rengi #9a6a4c ile ısıt)
+- mid_century_lounge_chair: -1,02, 0, -0,18, dönüş 0,72
+- Ottoman_01: 0,02, 0, 1,22, dönüş 0,35, ölçek 0,72
+- modern_arm_chair_01: 1,52, 0, 0,10, dönüş -1,02
+- throw_pillows_01: içinden tek yastık al, bu koltuğa koy (1,56, 0,62, 0,07). Rengi gül kurusu #c9798c, buklet doku.
+- coffee_table_round_01: 0,42, 0,024, 0,38, dönüş 0,4, ölçek 0,72
+- modern_ceiling_lamp_01: 0,42, 1,73, 0,38 (sehpanın tam üstünde)
+- pachira_aquatica_01: tek bitki, -1,93, 0,30, -1,70. Altına krem renkli yuvarlak saksı ve toprak modelle.
+- potted_plant_01: -1,98, 0, 1,42, dönüş 0,8, ölçek 0,72
+
+Sehpanın üstü (yüksekliği ışın atarak bul, havada kalmasın): iki yatık kitap, üstünde Camera_01 (ölçek 0,85), wooden_bowl_01 (ölçek 0,62), senin modellediğin porselen fincan, tabak ve içinde kahve.
+
+Konsolun üstü (z=-1,90): potted_plant_02 (x=-1,52), ceramic_vase_03 (x=-1,08), masa lambası (x=-0,52), yan yana 9 kitap (x=-0,14'ten başlasın), potted_plant_04.
+Masa lambasını kendin modelle: kiremit rengi sırlı seramik gövde, krem kumaş abajur.
+
+Kitaplık: rafların yüksekliğini ışın atarak bul ve hepsini doldur. Kitaplar farklı kalınlık, boy ve derinlikte olsun (kalınlık 1,6-4,6 cm, boy en çok 29 cm), aralarda küçük boşluklar kalsın. Kapak renkleri kiremit, gül kurusu, krem, zeytin, lacivert ve hardal. Sırtlarına uydurma Türkçe kitap adları yaz. Aralara wicker_basket_01, ceramic_vase_01, book_encyclopedia_set_01 ve potted_plant_04 koy. En üste krem saksıda calathea_orbifolia_01.
+
+Halı: 2,9 x 2,05 m, merkezi (0,28, 0,35). Krem zemin üstüne iç içe kiremit, pembe ve kahve kemerler. Hafif kumlu doku, kısa kenarlarda 300 ince saçak.
+
+Tablolar (arka duvar, ince ahşap çerçeve, canvas ile çiz):
+- 0,86 x 1,16 m, (-0,78, 1,72): iç içe pembe-kahve kemerler
+- 0,50 x 0,66 m, (0,05, 1,98): kırmızı güneş ve kat kat tepeler
+- 0,40 x 0,50 m, (0,05, 1,32): ince dal ve yapraklar
+
+# 5. IŞIK (gerçekçiliğin asıl sırrı bu)
+Tek karede bitirme. Kamera durduğunda her karede ışıkların yerini biraz değiştirip yeni bir örnek çiz ve üst üste topla. Halton dizisi kullan, FloatType hedefte biriktir, 160 örneğe kadar devam et (kare başına 3 örnek). Kamera ya da ayar değişince sıfırla. Yumuşak gölge, alan derinliği ve kenar yumuşatma böyle bedavaya geliyor.
+
+Her örnekte şu ışıklar olsun, hepsi gölge atsın:
+- Güneş (DirectionalLight, 2048 gölge): yönü çok az titreşsin, gölge kenarı yumuşasın.
+- Gökyüzü (SpotLight): her örnekte iki pencereden birinin rastgele bir noktasından içeri baksın.
+- Seken ışık (SpotLight): pencerelerden güneş yönünde 128 ışın at, çarptıkları noktaları ve yüzey yönlerini kaydet. Her örnekte birinden, yüzeyin baktığı yöne sıcak ışık ver.
+- Dolgu (DirectionalLight): odanın açık ön ve sağ tarafından, her örnekte farklı açıdan.
+- Masa lambası ve avize (PointLight): ampul çevresinde küçük titreşimle.
+- Çok hafif HemisphereLight.
+Yakın mesafede patlamasın diye three.js ışık azalmasındaki alt sınırı 0,01'den 0,30'a çek (lights_pars_begin içinde).
+Yansımalar için odanın renklerinden basit bir ortam kutusu kurup PMREMGenerator ile environment yap.
+
+Vakitlere göre değerler (renk, şiddet):
+GÜNDÜZ: güneş yönü (1, -0,62, -0,42), #ffe0b4 20 | gök #cfe2ff 17 | sekme #f0c09c 10 | dolgu #ffeadb 1,5 | hemisphere 0,62 | lambalar kapalı | pozlama 1,18 | arka plan #cfc4b8
+GÜN BATIMI: yön (1, -0,40, -0,50), #ffa862 20 | gök #ffc9a0 8 | sekme #e0805a 6,5 | dolgu #ffd0b4 0,9 | hemisphere 0,4 | masa lambası 1,6 | pozlama 1,1 | arka plan #3a231d
+GECE: yön (1, -0,8, -0,4), #7f9cff 0,55 | gök #5f7bd8 1,4 | sekme #ffa565 1,5 | dolgu #ff9c66 0,16 | hemisphere 0,10 | masa lambası 2,6 | avize 7,5 | pozlama 1,25 | arka plan #120c10
+Işık açıkken abajur ve avize küresi de parlasın (emissive).
+
+# 6. SON GÖRÜNTÜ
+AgX ton eşleme, hafif bloom (eşik 1,3, güç 0,26), hafif köşe karartma, doygunluk 1,32, yumuşak kontrast eğrisi ve çok ince film greni. Alan derinliği çok az olsun (0,004), odanın tamamı net kalsın.
+
+# 7. KONTROLLER
+- Sürükleyince oda dönsün, tekerlekle içine girilsin. Hareketler yumuşak başlayıp dursun.
+- Açılar sınırlı olsun, duvarların arkası görünmesin: yatay -0,02 ile 1,45 radyan, dikey 0,06 ile 1,1.
+- Dışarıda uzaklık 11 m (dikey ekranda 17,5), içeride 3,3 m. Görüş açısı 40'tan 52'ye açılsın.
+- Kimse dokunmazken oda yavaşça sağa sola dönsün, dokununca dursun.
+- Altta ortada koyu, yuvarlak bir çubuk: Gece, Gün batımı, Gündüz düğmeleri ve 4 duvar rengi: kiremit #c08a74, yeşil #8b9a78, mavi #6b879c, pembe #d9909c. Gece ile açılsın.
+- Telefonda parmakla da dönsün.
+
+# 8. HIZ
+- Aynı malzemeli parçaları birleştir (mergeGeometries), çizim sayısı düşsün.
+- Çizim boyutunu uzun kenarda 1500 pikselle sınırla.
+- Yapraklarda alphaTest 0,45 ve çift yüz kullan, transparent kapalı olsun.
+
+# 9. TESLİM
+Tek bir HTML dosyası ver: three.js, kod, modeller ve dokular içine gömülü olsun (base64, dokular en çok 1024 piksel). Çift tıklayınca internet ve sunucu olmadan açılsın.
+
+# 10. BİTİRMEDEN ÖNCE KENDİN KONTROL ET
+Üç vakitte, hem dışarıdan hem içeriden ekran görüntüsü al, görsellere gerçekten bak ve şunları düzelt:
+- Havada duran, birbirine ya da duvara giren eşya var mı?
+- Gölgeler yumuşak mı, eşyalar yere basıyor mu?
+- Patlamış beyaz ya da simsiyah kalan yer var mı?
+- Fazla temiz, plastik ya da oyuncak gibi duran bir şey var mı?
+- Yaprakların kenarında beyaz ya da siyah çizgi var mı?
+- Düğmeler, döndürme ve içine girme çalışıyor mu, konsolda hata var mı?
+Hepsi tamam olana kadar düzeltmeye devam et. Bitince dosyanın yerini ve nasıl açacağımı yaz.

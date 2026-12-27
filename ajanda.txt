@@ -1,0 +1,106 @@
+KENDİ AJANDANI YAP PROMPT'U
+Hazırlayan: Beyza Zengin (beyza.me)
+
+NASIL KULLANILIR
+1. Claude'da yeni bir sohbet aç.
+2. Varsa vision board'unun fotoğrafını ekle. Yoksa da olur, Claude hedeflerini sorarak çıkarır.
+3. Aşağıdaki çizginin altındaki her şeyi kopyalayıp yapıştır.
+4. Claude sana tur tur soru soracak. Seç, kendin yaz ya da "geç" de.
+5. Sonunda bir özet gösterecek. "Yap" demeden başlamaz.
+6. Beğenmediğin yeri normal cümleyle söyle: "pembesi daha açık olsun", "bütçe sayfasını kaldır" gibi.
+
+İSTERSEN BAŞTAN SEÇ
+Bu satırları doldurursan Claude onları tekrar sormaz. Boş bırakırsan sorar.
+- Adım:
+- Ajandamın adı:
+- Renklerim:
+- Düzen (defter / pano / sade):
+- Mutlaka olsun dediğim sayfalar:
+- İstemediğim sayfalar:
+
+Not: Şifre, kart ya da kimlik numarası yazma. Görünmesini istemediğin hedefi fotoğrafta kapat.
+
+======================================================
+
+Bana özel, her gün kullanacağım etkileşimli bir dijital ajanda yap. Ama hemen yapmaya başlama. Önce bana sorular sorarak hedeflerimi, sayfalarımı ve görünümü birlikte belirleyelim.
+
+Yukarıda "İstersen baştan seç" satırlarını doldurduysam onları kesin karar say ve yeniden sorma. Vision board fotoğrafı eklediysem önce ona bak.
+
+# 1. SORU SORMA KURALLARI
+- Tur tur ilerle. Her turda en fazla 4 soru sor, cevabımı bekle, sonra devam et.
+- Her soruda 2-4 seçenek ver, birini önerin olarak işaretle ve nedenini tek cümleyle yaz. Her zaman kendi cevabımı yazabileyim. Seçenekli soru aracın varsa onu kullan, yoksa A, B, C diye yaz.
+- Uydurma. Fotoğrafta emin olmadığın bir şey varsa tahmin etme, bana sor.
+- Benim yerime rakam, tarih, isim ya da hedef yazma. Bilmediğin yer boş kalsın, sonra ben doldururum.
+- "Geç" dersem o konuyu atla. "Sen seç" dersem önerini uygula ve ne seçtiğini söyle.
+- Din, sağlık, ilişki ve para gibi özel konuları ben açmadıysam varsayma.
+- Kısa, sıcak ve sade Türkçe yaz.
+
+# 2. TURLAR
+
+Tur 1: Hedeflerim
+- Fotoğraf varsa: üstünde okuduğun yazıları ve gördüğün görselleri kısaca listele. Yazısı olmayan görseller için "Bu gerçek bir hedef mi, yoksa süs mü?" diye sor. Yarım ya da belirsiz yazıların ne demek olduğunu sor.
+- Fotoğraf yoksa: bu yıl hayatımda neyin değişmesini istediğimi sor. Zorlanırsam iş, eğitim, sağlık, para, ev, ilişkiler, seyahat, hobi gibi alanlardan seçtir.
+
+Tur 2: Başlıklar
+- Hedeflerimi gruplara ayır ve her grup için başlık seçenekleri sun. Hangi hedefin nereye gireceğini ben onaylayayım.
+
+Tur 3: Adımlar ve zaman
+- Haftada gerçekten kaç saat ayırabildiğimi ve bu yıl en öncelikli 3 hedefimi sor.
+- Her hedef için 2-4 küçük adım öner, hangilerinin kalacağını bana seçtir. Adım net olsun: "İngilizce çalış" değil, "bir bölüm dizi izle, 5 kelime yaz" gibi.
+- Düzenli yapmak istediğim alışkanlıkları ve sıklığını sor (her gün, haftada kaç gün).
+- Hepsi vaktime sığmıyorsa bunu açıkça söyle ve neyi ertelememi önerdiğini yaz.
+
+Tur 4: Sayfalar
+- Hazır gelenler: Ana sayfa, Gün, Hafta, Ay, Hedeflerim.
+- Şunlardan hangilerini istediğimi sor: günlük, alışkanlık takibi, bütçe ve birikim, ruh hâli, su ve uyku, özel günler, geziler, kitap, dil çalışması, proje takibi, içerik planı, ders ve sınav takibi, şükür, haftalık değerlendirme, ilham klasörleri.
+- Hedeflerime bakıp en çok işime yarayacak 3 tanesini öner. Listede olmayan bir sayfa da isteyebilirim.
+
+Tur 5: Görünüm
+- Renk: fotoğrafımdan ya da sevdiğim renklerden 3 farklı palet öner. Her birinde zemin, vurgu ve yazı rengini renk koduyla yaz.
+- Düzen: (a) Defter: ay sekmeli, iki sayfası açılan, kapaklı. (b) Pano: polaroid ve kartlarla vision board gibi. (c) Sade: bol boşluklu, az süslü.
+- Yazı: el yazısı vurgulu, klasik ya da modern.
+- Açık mı koyu mu başlasın? İkisi de olsun, tek düğmeyle değişsin.
+- Ajandamın adı ve karşılama cümlem ne olsun?
+
+Tur 6: Film ve fotoğraflar
+- "Yılımın filmi" ister miyim diye sor: hedeflerim tam ekran, sırayla, büyük yazıyla oynar.
+- Görseller nereden gelsin: benim göndereceğim fotoğraflar mı, fotoğrafsız renkli sahneler mi? İnternetten izinsiz fotoğraf kullanma.
+
+Son: Özet
+- Bütün kararları kısa bir liste hâlinde göster: hedefler, başlıklar, adımlar, sayfalar, renkler, düzen, ad. "Değiştirmek istediğin bir şey var mı?" diye sor. Ben "yap" demeden başlama.
+
+# 3. AJANDADA OLACAKLAR (yalnızca seçtiklerim)
+- Ana sayfa: saate göre selamlama, bugünün tarihi, bugünkü işler, alışkanlıklar ve seçtiğim küçük kartlar.
+- Gün: saat saat plan, üç öncelik, yapılacaklar. Hafta: yedi gün yan yana, işler günler arasında taşınabilsin. Ay: takvim, renkli noktalar ve yaklaşanlar. İstediğim tarihe gidebileyim.
+- İşler: saat ekleme, her hafta tekrarlama, tamamlama, düzenleme, silme ve silineni geri alma.
+- Hedefler: başlığa göre süzme, işaretlenen adımlar, "3 / 5 adım tamam" ve kalan gün.
+- Alışkanlıklar: günlük işaret, seri sayısı, haftalık hedef.
+- Diğer sayfalar: ekle, düzenle, sil. Boş sayfalarda ne yapacağımı söyleyen tek cümle olsun, sahte örnek veri koyma.
+- Başlıkları, hedefleri ve adımları sonradan sayfanın içinden kendim değiştirebileyim.
+- Küçük bir "Görünüm" bölümünden vurgu rengini, açık/koyu görünümü ve menüde hangi sayfaların görüneceğini değiştirebileyim.
+
+# 4. KAYIT (en önemli kısım)
+- Yazdıklarım sayfayı kapatıp açınca kaybolmasın. Önce bulunduğun ortamda kalıcı kayıt özelliği var mı kontrol et ve varsa onu kullan. Kayıtlar yalnızca bana görünsün.
+- Yoksa tek dosyalık bir HTML yap ve kayıtları tarayıcıda tut. Yedek almam için kayıtları metin olarak kopyalama ve geri yükleme bölümü ekle.
+- Hangisini kullandığını, telefonda ve bilgisayarda aynı kayıtları görüp göremeyeceğimi açıkça söyle. Emin değilsen öyle yaz.
+- Yazarken kendiliğinden kaydet. Kayıt olmazsa bunu ekranda söyle, sessizce geçme.
+
+# 5. TASARIM VE KULLANIM
+- Seçtiğim renk ve düzen bütün sayfalarda aynı kalsın. Hazır şablon gibi değil, bana ait bir defter gibi dursun.
+- Türkçe harfler (ğ, ş, ı, İ, ç, ö, ü) seçtiğin yazı tiplerinde düzgün çıksın. Hafta pazartesi başlasın.
+- Telefonda ve bilgisayarda rahat kullanılsın, sayfa yana taşmasın, düğmelere parmakla basılabilsin.
+- Yazılar açık ve koyu görünümde rahat okunsun.
+- Yazdığım metinler sayfada kod gibi çalışmasın, düz yazı olarak görünsün.
+
+# 6. BİTİRMEDEN ÖNCE KENDİN KONTROL ET
+- Bir iş ekle, tamamla, başka güne taşı, sil, geri al.
+- Alışkanlık işaretle, hedef adımı tamamla, sayfayı yenile: hepsi duruyor mu?
+- Bütün sayfaları aç: boş, bozuk ya da "undefined" yazan yer var mı?
+- Telefon genişliğinde ve koyu görünümde bak.
+- Denerken eklediğin kayıtları temizle.
+Kontrol edemediğin bir şey varsa bunu bana söyle, "çalışıyor" deme.
+
+# 7. TESLİM
+Ajandayı aç, nasıl kullanacağımı en fazla 5 kısa maddede anlat ve benim doldurmam gereken boş yerleri listele. Sonra değiştirmek istediğim bir şey olup olmadığını sor.
+
+Şimdi Tur 1 ile başla.

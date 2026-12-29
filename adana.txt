@@ -1,0 +1,202 @@
+TEK TUŞLA ADANA PROMPT'U
+Hazırlayan: Beyza Zengin (beyza.me)
+
+NASIL KULLANILIR
+1. Bilgisayarında boş bir klasör aç, Claude Code'u orada başlat. Google Chrome, Node.js, ffmpeg ve Python (numpy ile) gerekiyor. Eksikse Claude'a "kurmama yardım et" de.
+2. Aşağıdaki çizginin altındaki her şeyi, kodlar dahil, kopyalayıp yapıştır.
+3. Claude önce tek bir kare gösterecek. Beğenmediğin yeri normal cümleyle söyle: "su plastik gibi duruyor", "binalar kutu gibi" gibi.
+4. O kare güzelleşmeden videoya geçme. İşin sırrı orada.
+5. Çekerken odayı karart, ekran parlaklığını sonuna kadar aç, telefonu sabitle.
+
+Ses de hazır: müziği ve efektleri de Claude kodla üretiyor, telifli bir şey yok.
+Burası birebir harita değil, kartpostal gibi: Adana'nın simgeleri tek karede buluşuyor.
+Not: Tek seferde kusursuz çıkmayabilir, birkaç tur düzeltme iste. Herkeste biraz farklı olur.
+
+----------------------------------------
+
+Bana bilgisayar ekranında tam ekran oynayan, 24 saniyelik, sesli bir Adana animasyonu yap. Boşluk tuşuna basınca başlasın: bir kurgu programının içinde isimli imleçler Adana'yı sıfırdan kursun, şehir taslaktan gerçeğe dönsün, patlayıp tüm ekranı kaplasın, sonra gece olsun ve havai fişek patlasın. Karanlık odada telefonla çekeceğim.
+
+KURAL: Görüntünün üstüne başlık, slogan, açıklama, altyazı ya da "takip et" gibi çağrı koyma. Tek yazılar programın küçük etiketleri olsun (panel ve dosya adları, imleç isimleri).
+
+=== 1. TEKNİK YAPI ===
+- Saf HTML + JavaScript + WebGL2. Kütüphane, hazır 3D model, fotoğraf, stok video, görsel üretici yok. Geometri, doku, ışık ve ses kodla üretilsin.
+- Dosyalar: sehir.js (geometri), motor.js (WebGL2 çizim), arayuz.js (2D canvas ile kurgu programı), film.html (zaman çizelgesi), ses.py, render.js, OYNAT.html.
+- Her şey ciz(t) ile yalnızca zamana bağlı olsun. Math.random ve Date.now yok, sabit tohumlu rastgelelik kullan.
+- Tasarım alanı 1512×945, canvas 2 kat: 3024×1890. 60 fps, 1440 kare.
+- render.js: playwright-core ile kurulu Chrome'u headless aç (--use-angle=metal ya da sistemine uygun GPU ayarı, --enable-gpu, --ignore-gpu-blocklist). Her karede ciz(t) çağır, canvas.toDataURL('image/jpeg',.94) ile kaydet, 4 sayfada paralel çalış. Var olan kareyi atla ki yarıda kalırsa devam etsin. Sonra ffmpeg: libx264, crf 14, yuv420p, +faststart.
+- Tek kare ve düşük çözünürlük denemesi için de komut olsun. Tam videoyu en son üret.
+- OYNAT.html: F tam ekran, Boşluk baştan başlatır, video bitince ilk kareye döner, fare gizli.
+
+=== 2. ZAMAN ÇİZELGESİ (saniye) ===
+0,00-0,40  Program boş, görüntüleyicide lacivert taslak ızgara ve boş su yüzeyi.
+0,40       Tuş sesi. İmleçler ekran dışından girer (0,55'ten başlayarak 0,05 arayla).
+0,80-7,20  Zaman çizelgesi soldan sağa dolar, medya küçük resimleri, düğümler ve eğriler sırayla belirir.
+Yapılar taslak olarak yükselir: arazi, dağlar ve ağaçlar 1,0-1,7 / binalar 1,4-3,4 / Taşköprü 1,9-3,0 / Büyük Saat 2,1-3,1 / Varda Köprüsü ve Yılankale 2,6-3,6 / Merkez Cami 3,0-4,3 / sandal, iskele ve mangal 3,9-5,3.
+5,10-7,30  Işık çizgisi soldan sağa geçer, taslak gerçek görüntüye döner.
+7,10-8,35  İmleçler girdap yapıp ortada toplanır.
+8,45       Patlama: beyaz halka, 0,3 sn hafif parlama. Ekranı sarsma. Görüntüleyici 8,45-9,25 arasında tüm ekrana büyür.
+8,5-11,05  Geniş gün batımı.
+11,05-12,85 Mangal ve sandal yakın plan.
+12,6-15,2  Gün batımı geceye döner.
+15,4-21,4  11 salvo havai fişek, 0,44 sn arayla.
+21,4-22,3  Ekran tekrar programın görüntüleyicisine küçülür, program dolu.
+22,4-24    Proje yumuşakça boşalır: yapılar yıkılmadan, ışıkla solarak kaybolur. Son kare ilk kareyle birebir aynı.
+
+=== 3. YAPILMA EFEKTİ (videonun kalbi, aynen uygula) ===
+Üç katman üst üste çalışır:
+
+A) Yükselme. Her yapıya 0-1 arası ilerleme (uO) ver, köşenin yüksekliğini 0-1'e indir (vH). Üstte kalanı at, sınırı parlat:
+  if(uO<.999 && vH>uO) discard;
+  if(uO<.999) renk += vec3(.35,.85,1.)*exp(-(uO-vH)*28.)*5.;
+Binlerce binada hepsi aynı anda çıkmasın: ilerleme = clamp(uO*2.2 - fract(tohum*7.31)*1.2, 0., 1.). Yapılar biterken hafifçe hedefi aşıp otursun (ease-out-back), Merkez Cami ve köprüler için düz ease-out kullan. Aynı kesmeyi gölge geçişinde de yap.
+
+B) Taslak görünümü. Sahneyi normal çiz, ayrıca normal + uzaklık dokusu al (RGBA32F). Son işlemde komşu piksellerin normal ve uzaklık farkından kenar bul. Zemin koyu lacivert (.005,.035,.085), üstünde ince ızgara; kenarlar camgöbeği (.10,.48,.72); uzak kenarlar soluk; suda perspektifli 20 m'lik ızgara; gerçek görüntünün parlaklığından çok az mavi sızsın.
+
+C) Gerçeğe dönüş. s 0'dan 1'e gider, sınır düz değil hafif dalgalı:
+  float yg = uv.x + .030*sin(uv.y*9.+uT*3.) + .05*(uv.y-.5);
+  float e  = uS*1.25 - .12;
+  float taslak = smoothstep(e-.001, e+.004, yg);
+  renk = mix(gercek, taslakRengi, taslak);
+  renk += vec3(.45,.85,1.)*(exp(-abs(yg-e)*420.)*3.2 + exp(-abs(yg-e)*40.)*.16);
+
+İmleçler: 10 tane, isim ve renk: taşköprü #ffc24b, merkez cami #3dd9c5, büyük saat #ff6b5e, varda #b58cff, seyhan #3dd9eb, gün batımı #ff7ac6, toroslar #5aa2ff, portakal #ff9d4d, kebap #f7e3bd, ışıklar #b5e655.
+- Her 0,62 sn'de bir hedef değiştirir: bir zaman çizelgesinin dolan ucuna, bir görüntüleyicide kendi yapısının üstüne gider. Yol düz değil, sin(u*PI) ile yana kavis yapar; hareket smoothstep.
+- Arkasında 14 parçalı, incelen ve sönen, 'lighter' karışımlı ışık izi (her parça 0,011 sn önceki konumu).
+- Zaman çizelgesine dönerken elinde küçük resimli bir klip taşır. Ok beyaz konturlu, altında kendi renginde yuvarlak etiket, yazısı koyu ve kalın.
+- Çalıştığı yapının çevresinde kesikli seçim kutusu, 8 tutamak ve isim çıkar.
+- 7,1'den sonra açıları gittikçe hızlanarak döner, yarıçapları 0,08'e iner, 8,45'te dışarı savrulur.
+
+=== 4. ADANA (birim metre: x sağ, y yukarı, z ileri) ===
+Mevsim nisan: portakal ağaçları hem çiçekte hem meyveli, Torosların tepesi hâlâ karlı, hava sıcak. Ön planda geniş ve sakin Seyhan Nehri var, bize doğru akar; şehir iki yakada yükselir. Kamera geniş planda (0,13,0)'da, (0,62,900)'a bakar, odak 1,42 (dikey yarım açının tanjantı = 1/(2×odak)). Yerleşim:
+- Seyhan: z=0-700 arası su, uzaklaştıkça daralır. İki kıyıda yürüyüş yolu, palmiyeler, okaliptüsler, portakal ağaçları, sazlıklar, sıra sıra lambalar.
+- Taşköprü: nehri z=330'da soldan sağa boydan boya geçer, (-160,0,330)'dan (160,0,330)'a. Roma döneminden kalma, bal rengi kesme taş. 14 yuvarlak kemer görünür, ortadakiler daha geniş ve yüksek, ayakların önünde sivri sel yaranlar, bazı ayaklarda küçük boşaltma kemerleri. Üst kotu ortada 13 m, uçlara doğru hafifçe iner. Kemerlerin arasından arkadaki su ve ışık görünsün. Üstünde yürüyen insanlar.
+- Sandal, önde solda: (-20,0,62)'den başlar, saniyede 0,5 m sağa gider. 7 m, ahşap, dışı turuncu-beyaz; içinde iki kişi ve portakal kasaları, kürekler gerçekten suya girip çıksın, arkada ince iz.
+- İskele ve mangal, önde solda: (-12,1,52)'de suya uzanan küçük ahşap iskele. Üstünde alçak bakır mangal, közler kızıl parlar, üstünde yassı şişlerde 5 Adana kebap; el izi gibi dalgalı yüzey, hafif yanık kenarlar, damlayan yağda küçük alevler. Yanında bir bardak koyu mor şalgam, közlenmiş biber, bir tabak portakal. İnce duman yavaşça yükselip güneşi arkadan alsın.
+- Büyük Saat, önde sağda: (75,4,215). Kare planlı, ince uzun tuğla ve taş saat kulesi, 32 m, dört yüzünde beyaz saat kadranı, üstte küçük balkon ve çıkıntılı saçak. Dibinde eski çarşının kiremit çatılı, kepenkli dükkânları. Kadranda yalnızca çizgiler ve iki kol olsun.
+- Sabancı Merkez Camii, ortanın solunda, nehir kıyısında: (-170,6,620), 1,2 kat ölçek. Karenin en görkemli yapısı: 32 m çapında ve 54 m yüksekliğinde merkez kubbe, dört yarım kubbe, küçük kubbeler, revaklı avlu. Altı minare: dördü 99 m ve üç şerefeli, avludaki ikisi 75 m ve iki şerefeli. Açık gri taş, kurşun kubbeler. Havai fişeği tam üstünde patlatma.
+- Varda Köprüsü, sağda arkada: (430,60,1500), iki yamacın arasında, 1,8 kat ölçek. Gerçeği 172 m uzunlukta, 98 m yükseklikte, taştan demiryolu köprüsü: ince uzun ayaklar, 11 yuvarlak kemer. Üstünden pencereleri ışıklı bir yolcu treni geçsin.
+- Yılankale, solda uzakta: (-640, tepe 150, 1500) sarp kayanın üstünde, sırtı takip eden surlar ve yuvarlak burçlar.
+- Şehir: ovaya yayılan binlerce ayrı bina (instancing). En az 4 tip: 6-12 katlı, geniş balkonlu, tenteli apartman; kiremit çatılı bahçeli ev; cumbalı eski Tepebağ konağı; uzakta birkaç yüksek kule. Hiçbiri düz kutu gibi kalmasın: saçak, balkon, güneş enerjisi deposu, klima, baca. Yıkık ya da hasarlı bina koyma, hepsi ayakta ve ışıklı olsun.
+- Doğa: karenin karasal bölümünün yarısı yeşil olsun. Düzgün sıralı portakal bahçeleri (koyu parlak yaprak, turuncu meyve, beyaz çiçek), dümdüz Çukurova tarlaları, yüksek palmiyeler. Rüzgarda uçuşan 300 beyaz portakal çiçeği yaprağı, güneşe karşı parlasın.
+- Yol: şehre giren kıyı yolunda 160 akan araba farı.
+- Toroslar: arkada üst üste en az 5 dağ sırası, uzaklaştıkça mavileşsin; en arkadaki sıra sivri, karlı, gün batımında pembe parlasın. Ovada ince, sıcak akşam pusu.
+- Güneşin önü açık kalsın: x=0-250 arasında binalar alçak olsun, dağlar alçalıp bir boğaz oluştursun, sırt çizgisi orada 3,5 dereceyi geçmesin.
+- 20 beyaz balıkçıl ve 20 güvercin, bir kısmı sudan havalansın.
+Pencereler düz boyama olmasın: duvara gömülü cam, çıkıntılı çerçeve, pervaz.
+
+Kamera planları [başlangıç konumu → bakış] - [bitiş konumu → bakış]:
+8,40-11,05  (0,13,0)→(0,62,900)  -  (-3,9,14)→(0,84,900), odak 1,42
+11,05-12,85 (-9,2.8,42)→(-18,3.5,60)  -  (-6,3.2,43)→(-15.5,3.8,60), odak 1,18 (önde mangal, ortada sandal, arkada Taşköprü ve Merkez Cami)
+12,85-15,40 (-4,6,20)→(-10,80,900)  -  (-1,8,14)→(-4,110,900), odak 1,45'ten 1,40'a
+15,40-21,40 (-1,8,14)→(-4,110,900)  -  (6,14,4)→(0,172,900), odak 1,40'tan 1,22'ye
+21,40-22,40 yumuşakça geniş plana dönüş
+
+=== 5. GÖRÜNTÜ KALİTESİ (oyuncak gibi durmasın) ===
+- Her kareyi alt piksel kaydırarak 9 kez çiz, RGBA16F'de topla ve ortala. Kayma: (j*.7548777+.5)%1-.5 ve (j*.5698403+.5)%1-.5. Zamanı da kare süresinin 0,6'sı kadar yay ki hareket bulanıklığı olsun.
+- Güneş 6,1 derece yükseklikte, ortanın 3 derece sağında, nehrin üstünde; anahtar ışık (3.3,1.62,.70) turuncu, dolgu mor-mavi, gökyüzünden. Gece ay ışığı (.10,.14,.24).
+- İki gölge haritası, ikisi de 4096: biri sandal, iskele ve Büyük Saat, biri Taşköprü, Merkez Cami ve şehir. Ekran uzayında köşe karartması.
+- PBR malzeme (GGX): kesme taş, tuğla, kurşun kubbe, boyalı ahşap, bakır, köz, pişmiş et, cam, cephe, kiremit, parlak yaprak, portakal kabuğu, kar. Yaprak ve çiçek ışığı biraz geçirsin. Uzakta desenleri fwidth ile söndür ki titremesin.
+- Su sakin akan bir nehir gibi: koyu yeşil-mavi (su rengi yaklaşık .014,.040,.044), neredeyse ayna. 20 yönlü küçük dalganın toplamı, boylar 3 m'den başlayıp her adımda ×0,8, toplam yükseklik birkaç santim, desen yavaşça bize doğru kaysın; dispersiyon w=sqrt(9.81*k). Küreklerin çevresinde halka halka yayılan dalgalar. Köpük ve deniz dalgası yapma. Piksele sığmayan dalgayı pürüze çevir. Yansıma için sahneyi y ekseninde ters çevirip ayrıca çiz, dalga normaliyle kaydırarak örnekle, Fresnel uygula. Güneşin altında altın yol, suda Taşköprü'nün kemerleri tam daireye tamamlansın, minarelerin yansıması okunsun.
+- Gökyüzü: 3072×1024 dokuya fbm bulut, güneşe bakan kenarları turuncu-pembe. Uzaklıkla artan, güneş yönünde ısınan pus. Güneşten yumuşak ışık huzmeleri.
+- Gece: pencereler rastgele sırayla yanar; Taşköprü'nün kemerleri içeriden sırayla, soldan sağa portakal turuncusu (1.,.40,.06) yanar, kıyı boyunca turuncu ve firuze (.06,.70,.75) ışık dalgası yayılır. Merkez Cami sıcak beyaz, kubbeleri hafif firuze. Büyük Saat'in kadranları içeriden aydınlanır. Mangalın közü ve dumanı parlar. Karlı Toroslar ay ışığında mavi. Hilal, yıldızlar.
+- Havai fişek: önce yukarı çıkan iz, sonra 170-340 parçacık; konum = merkez + yön*R*(1-exp(-2.7*t)) - 7.5*t*t (y'de). Küre, halka ve altın söğüt tipleri; portakal turuncusu, firuze ve altın ağırlıklı. Suda yansısın, şehri kısa süre aydınlatsın.
+- Sonda ışık taşması (7 kademe), AgX ton eşleme, gölgeler hafif mavi, ışıklar hafif sıcak, çok az köşe karartması ve gren.
+
+=== 6. KURGU PROGRAMI (1512×945 koordinat) ===
+Üst çubuk 34 px. Medya [8,42,220,520]. Görüntüleyici [234,42,900,520], içindeki resim [242,72,884,465]. Düğümler [1140,42,364,196]. Eğriler [1140,244,364,150]. Renk tekerlekleri ve dalga formu [1140,400,364,162]. Zaman çizelgesi [8,568,1496,369], 9 iz: Görüntü, Yapılar, Su, Işık, Kamera, Sandal, Müzik, Hız, Pus.
+Zemin #0b0c0f, panel #15171c, çizgi #272b33, yazı #d8dce4, soluk #717a89. Vurgu: #ffb35c #ff7a6b #b58cff #5ec8ff #6fe0b0.
+Sıkışık ve gerçek dursun: küçük resimler sahnenin 16 farklı kamerasından gelsin, ses izlerinde dalga formu, kamera izinde elmas anahtar kareler, düğüm kablolarında akan noktalar, dolan uçta parlak dikey çizgi. Türkçe karakterler doğru olsun. Gerçek bir programın adını ya da logosunu kullanma.
+
+=== 7. SES (hazır, çalışan kod) ===
+Aşağıdaki kodu ses.py olarak aynen kaydet, "python3 ses.py ses.wav" ile çalıştır, ffmpeg ile videoya ekle (aac 256k). Yalnızca numpy ister. Tuş, kurulum tıkları, patlama, su, kürek, mangal cızırtısı, gün batımında ağır kaval, havai fişek ve onunla başlayan hızlı oyun havası (bağlama, darbuka, zil) üretir. Ezgiler özgündür, var olan bir türkü değildir, saniyeleri yukarıdaki çizelgeyle aynıdır. Sahne sürelerini değiştirirsen buradaki saniyeleri de değiştir.
+
+```python
+import numpy as np,wave,sys
+sr=48000;T=24.0;L=np.zeros(int(sr*(T+4)));R=L.copy();r=np.random.default_rng(5);tt=lambda d:np.arange(int(d*sr))/sr
+def ek(t,s,g,p=0):
+    i=int(t*sr);s=s[:max(0,len(L)-i)];L[i:i+len(s)]+=s*g*np.sqrt((1-p)/2);R[i:i+len(s)]+=s*g*np.sqrt((1+p)/2)
+def bant(s,a,b):
+    F=np.fft.rfft(s);f=np.fft.rfftfreq(len(s),1/sr);return np.fft.irfft(F/(1+(a/np.maximum(f,1))**4)/(1+(f/b)**4),len(s))
+gur=lambda d:r.standard_normal(int(d*sr))
+def sup(d,a,b,ters=False):
+    u=tt(d)/d;s=sum(bant(gur(d),c*.7,c*1.4)*np.exp(-((u-i/5)/.16)**2) for i,c in enumerate(np.geomspace(a,b,6)))*u**2*np.minimum(1,(1-u)*30);return (s[::-1] if ters else s)/np.abs(s).max()
+def pat(a,b,d):t=tt(d);return np.tanh(2*np.sin(2*np.pi*(b*t+(a-b)*(1-np.exp(-t*28))/28))*np.exp(-t*5/d))
+def tik(f):t=tt(.06);return np.sin(2*np.pi*f*t)*np.exp(-t*85)
+def ud(f,d=1.6):
+    n=int(sr/f);b=r.uniform(-1,1,n);b=(b+np.roll(b,1)+np.roll(b,2))/3;N=int(d*sr);o=np.zeros(N)
+    for i in range(0,N,n):m=min(n,N-i);o[i:i+m]=b[:m];b=.997*(.5*b+.5*np.roll(b,1))
+    return o*np.minimum(1,(N-np.arange(N))/2400)
+def yayli(F,d):
+    t=tt(d);s=0
+    for f in F:
+        for c in (-.004,0,.005):s=s+sum(np.sin(2*np.pi*f*(1+c)*n*t+r.uniform(0,6))/n**1.5 for n in range(1,7))
+    return s/len(F)/3*np.clip(t/1.1,0,1)*np.clip((d-t)/1.1,0,1)
+def baglama(f,d,g=1):
+    t=tt(d);o=np.zeros(len(t))
+    for q,a,z in [(f,1.,0),(f*1.004,.8,.006),(f/2,.45,.011)]:
+        i=int(z*sr);x=ud(q,d);x=x+.7*np.diff(x,prepend=0)*4;o[i:]+=a*x[:len(t)-i]
+    o[:480]+=bant(gur(.01),1500,7000)*np.linspace(1,0,480)*.5*g
+    return o/2*np.clip((d-t)/.03,0,1)
+def darbuka(v):
+    if v=='d':return pat(150,82,.3)
+    t=tt(.09);return (bant(gur(.09),1800,7000)*np.exp(-t*70)+.5*np.sin(2*np.pi*430*t)*np.exp(-t*60))*.8
+def zil():t=tt(.12);return bant(gur(.12),6000,14000)*np.exp(-t*42)
+def kaval(f,d):
+    t=tt(d);v=1+.007*np.sin(2*np.pi*5.2*t)*np.clip(t*2-.4,0,1);ph=2*np.pi*np.cumsum(f*v*(1-.05*np.exp(-t*22)))/sr
+    return (np.sin(ph)+.28*np.sin(2*ph)+.12*np.sin(3*ph)+bant(gur(d),f*.8,f*3)[:len(t)]*.75)*np.clip(t/.05,0,1)*np.clip((d-t)/.14,0,1)
+def cizirti(d):
+    t=tt(d);s=bant(gur(d),3000,11000)*.25
+    for _ in range(int(d*38)):i=r.integers(0,len(s)-1500);s[i:i+960]+=bant(gur(.02),2500,12000)*np.exp(-tt(.02)*300)*r.uniform(.4,1.5)
+    return s*np.clip(t/.3,0,1)*np.clip((d-t)/.4,0,1)
+def kurek():
+    t=tt(.7);return bant(gur(.7),300,2600)*np.sin(np.pi*t/.7)**2*np.exp(-t*2)
+def guvercin():
+    t=tt(.55);f=430+60*np.sin(np.pi*t/.55);return np.sin(2*np.pi*np.cumsum(f)/sr)*(.6+.4*np.sin(2*np.pi*24*t))*np.sin(np.pi*t/.55)
+def fisek():
+    t=tt(1.5);o=pat(120,34,.9);s=np.zeros(len(t));s[:len(o)]+=o;s+=bant(gur(1.5),150,2600)*np.exp(-t*7)*1.2
+    for _ in range(45):
+        i=int((.18+r.random()*1.0)*sr);q=bant(gur(.02),2500,12000)*np.exp(-tt(.02)*260)*r.uniform(.4,1.6);s[i:i+len(q)]+=q[:len(s)-i]
+    return s
+# tus, kurulum tiklari, supurme
+ek(.38,bant(gur(.05),500,4000)*np.exp(-tt(.05)*120)*2,.5);ek(.38,pat(190,85,.14),.4);ek(.55,sup(.6,200,3000,True),.2)
+B=[293.66,329.63,349.23,392,440,493.88,523.25,587.33]
+for i,t in enumerate(np.linspace(.9,7.1,150)):ek(t+r.uniform(-.015,.015),tik(B[r.integers(8)]*2),.05+.007*t,r.uniform(-.8,.8))
+for i,t in enumerate(np.arange(.8,7.1,.62)):ek(t,pat(115,45,.32),.34);ek(t+.31,bant(gur(.05),5000,12000)*np.exp(-tt(.05)*80),.16,.3)
+for t in [1.7,3.0,3.1,3.6,4.3,5.3]:ek(t-.55,sup(.6,150,1800),.22,r.uniform(-.5,.5));ek(t,pat(130,40,.5),.42)
+for i,t in enumerate(np.arange(1.0,8.0,.31)):ek(t,ud(B[[0,2,3,4,3,2,1,0,2,4,5,7][i%12]]/2,.5),.13,-.3+.05*(i%12))
+ek(5.1,sup(2.2,300,6000),.25);t=tt(1.3);ek(7.15,np.sin(2*np.pi*(150*t+330*t**2.3))*(t/1.3)**2,.12);ek(7.1,sup(1.35,250,7500),.5)
+ek(8.45,pat(150,32,1.6),.95);ek(8.45,bant(gur(1.6),150,5000)*np.exp(-tt(1.6)*3.4),.2)
+# tam ekran: yaylilar, agir kaval, su, kurek, mangal, guvercin; havai fisekle oyun havasi (vurus .44 sn, fiseklerle ayni)
+D=146.83
+for t0,d,A in [(8.3,4.2,[1,1.5,2]),(11.8,4.0,[.8909,1.3348,1.7818]),(15.2,3.8,[1,1.5,2]),(18.4,4.6,[1,1.5,2.3784])]:ek(t0,yayli([D*a for a in A],d),.12);ek(t0+.15,pat(D*A[0]/2,D*A[0]/2,2.4),.14)
+for t,d,k in [(9.0,1.3,4),(10.2,.3,6),(10.45,.3,5),(10.7,1.1,4),(11.75,.35,3),(12.05,.35,4),(12.35,.35,3),(12.65,.4,2),(13.0,2.1,0)]:ek(t,kaval(B[k],d),.17,.1)
+H=[[0,0,4,4,5,4,3,2],[4,5,6,5,4,3,4,4],[7,6,5,6,5,4,3,4],[3,4,3,2,1,2,0,0]]
+b=.11
+for o in range(7):
+    t0=15.4+o*8*b
+    for q,k in enumerate(H[o%4]):ek(t0+q*b,baglama(B[k],b*1.9,1 if q%2==0 else .5),.46 if q%2==0 else .34,.12)
+    for q,v,g in [(0,'d',.36),(2,'t',.22),(3,'t',.16),(4,'d',.32),(6,'t',.24),(7,'t',.12)]:ek(t0+q*b,darbuka(v),g,-.15)
+    for q in range(8):ek(t0+q*b,zil(),.10 if q in (2,6) else .04,.45)
+ek(21.56,baglama(B[0],1.6),.5,.1);ek(21.56,darbuka('d'),.42,-.1)
+su=bant(gur(22),700,5000)*(.8+.2*np.sin(2*np.pi*tt(22)/3.3))*np.clip(tt(22)/1,0,1)*np.clip((22-tt(22))/2,0,1);ek(8.2,su,.022,-.2);ek(8.2,np.roll(su,9000),.022,.2)
+ek(10.9,cizirti(2.1),.10,-.35);ek(11.2,kurek(),.16,-.2);ek(12.2,kurek(),.14,-.1);ek(10.75,sup(.5,250,4000),.26,-.3);ek(11.05,pat(120,38,.7),.42);ek(12.55,sup(.5,250,4000),.26,.3);ek(12.85,pat(120,38,.7),.42)
+for t,p in [(9.2,.5),(9.9,.5),(11.5,-.5),(13.5,.3)]:ek(t,guvercin(),.05,p)
+for i in range(16):ek(13.0+i*.11,tik(880*2**(i/12)),.07,-.8+.1*i)
+for i in range(11):
+    t=15.4+i*.44;w=tt(.5);ek(t-.45,np.sin(2*np.pi*(700*w+900*w**2))*(w/.5)*np.clip((.5-w)/.05,0,1),.025);ek(t,fisek(),.27,r.uniform(-.6,.6))
+ek(21.3,sup(1,200,3500,True),.3);ek(21.4,yayli([D,D*1.5,D*2],2.4),.09)
+n=int(T*sr);o=np.stack([L[:n],R[:n]],1);y=np.zeros_like(o)
+for d,g in [(.029,.2),(.053,.16),(.089,.12),(.137,.09),(.211,.06)]:i=int(d*sr);y[i:]+=o[:-i][:,::-1]*g
+o=np.tanh((o+y)*1.3);o*=.86/np.abs(o).max();o[-24000:]*=np.linspace(1,0,24000)[:,None]
+w=wave.open(sys.argv[1],'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);w.writeframes((o*32767).astype('<i2').tobytes())
+```
+
+=== 8. ÇALIŞMA SIRASI ===
+1. Tek kare: gün batımı geniş plan, t=9,3, 3024×1890. Kendin aç, bak, acımasızca eleştir, en az 3 tur düzelt. Sonra bana göster ve onayımı bekle.
+2. Yakın planlar: mangal ve sandal, Taşköprü (kemerleri say), Büyük Saat, Merkez Cami (altı minareyi say). Kopuk parça, delik, ters yüz, havada duran nesne arama.
+3. Gece ve havai fişek karesi.
+4. Yapılma efekti: t=2, 3.2, 4.3, 5.8, 6.6, 7.6, 8.5, 8.8 karelerini yan yana koyup kontrol et.
+5. Kurgu programı ve imleçler.
+6. Düşük çözünürlükte sesli deneme videosu. Efektler görüntüyle aynı ana denk geliyor mu bak.
+7. Tam çözünürlükte video. Bitince kontrol et: 24 saniye, 60 fps, ses var, siyah ya da donuk bölüm yok, ilk ve son kare aynı, görüntüde fazladan yazı yok.
+Kötü görünen bir adımı geçme. Bir şeyi yapamadıysan sessizce sadeleştirme, bana söyle.

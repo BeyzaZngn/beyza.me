@@ -1,0 +1,71 @@
+TEK TUŞLA İSTANBUL PROMPT'U
+Hazırlayan: Beyza Zengin (beyza.me)
+
+NASIL KULLANILIR
+1. Bilgisayarında boş bir klasör aç, Claude Code'u orada başlat.
+2. Aşağıdaki çizginin altındaki her şeyi kopyalayıp yapıştır.
+3. Claude önce tek bir kare gösterecek. Beğenmediğin yeri normal cümleyle söyle: "deniz plastik gibi duruyor", "köprü çok ince" gibi.
+4. O kare güzelleşmeden videoya geçme. İşin sırrı orada.
+5. Çekerken odayı karart, ekran parlaklığını sonuna kadar aç, telefonu sabitle.
+
+Başka şehir istersen İstanbul'u, yapıları ve imleç isimlerini kendi şehrine göre değiştir.
+Not: Tek seferde kusursuz çıkmayabilir, birkaç tur düzeltme iste. Herkeste biraz farklı olur.
+
+----------------------------------------
+
+Bana bilgisayar ekranında tam ekran oynayan, 24 saniyelik bir İstanbul animasyonu yap. Boşluk tuşuna basınca başlasın: bir kurgu programının içinde İstanbul sıfırdan kurulsun, sonra tüm ekranı kaplasın ve gece olsun. Ekranı karanlık odada telefonla çekeceğim.
+
+ÖNEMLİ KURAL: Görüntünün üstüne hiçbir başlık, slogan, açıklama, altyazı, logo ya da "takip et" gibi çağrı koyma. Ekrandaki tek yazılar programın kendi küçük etiketleri olsun (panel adları, dosya adları, imleç isimleri).
+
+TEKNİK
+- Saf HTML + JavaScript + WebGL2. Hazır 3D model, fotoğraf, stok video ya da görsel üretici kullanma. Bütün geometriyi, dokuları ve ışığı kodla üret.
+- Her kare yalnızca zamana bağlı olsun: ciz(t). Rastgelelik sabit tohumdan gelsin, aynı t hep aynı kareyi versin.
+- Kareleri headless Chrome ile tek tek alıp ffmpeg ile 60 fps mp4 yap. Çözünürlük 3024×1890 (benim ekranım farklıysa önce sor).
+- Sonunda bir OYNAT.html ver: F tam ekran yapsın, Boşluk baştan başlatsın, imleç gizli olsun, video bitince ilk kareye dönsün.
+
+ZAMAN ÇİZELGESİ
+0,0-0,4 sn: Koyu renkli profesyonel bir kurgu programı, proje boş. Görüntüleyicide yalnızca mavi taslak ızgarası var.
+0,5-7,2 sn: Farklı renklerde, isim etiketli 10 imleç ekrana girer: köprü, kız kulesi, vapur, deniz, gün batımı, galata, camiler, evler, ışıklar, martılar. Işık izi bırakarak zaman çizelgesi ile görüntüleyici arasında gidip gelir, klip taşırlar. Zaman çizelgesi soldan sağa dolar.
+1,0-5,3 sn: Yapılar mavi tel kafes taslak olarak yerden sırayla yükselir: evler, Kız Kulesi, Galata Kulesi, cami, köprü, vapur. Yükselen kenarda parlak camgöbeği bir çizgi olsun.
+5,1-7,3 sn: Parlak dikey bir ışık çizgisi soldan sağa geçer, taslak arkasında gerçek görüntüye dönüşür.
+7,1-8,4 sn: İmleçler girdap gibi dönerek ortada toplanır.
+8,45 sn: Işık halkasıyla patlar, görüntüleyici 0,8 saniyede tüm ekranı kaplar. Çok hafif kamera sarsıntısı.
+8,5-11 sn: Deniz seviyesinden geniş gün batımı. Kamera yavaşça suya iner.
+11-12,8 sn: Vapurun yanından yakın plan, martılar çevresinde.
+12,8-15,4 sn: Gün batımı geceye döner. Pencereler tek tek yanar, köprü halatlarının ışığı ortadan uçlara doğru yayılır (mavi-kırmızı), hilal ve yıldızlar çıkar.
+15,4-21,4 sn: 11 havai fişek salvosu, aralarında 0,44 sn. Patlamalar suya yansır, şehri kısa süre aydınlatır. Kamera yavaşça yükselir.
+21,4-22,4 sn: Görüntü küçülüp programın görüntüleyicisine geri döner, zaman çizelgesi dolu.
+22,4-24 sn: Proje boşalır. Son kare ilk kareyle aynı olsun ki döngü belli olmasın.
+
+ŞEHİR (birim metre, gerçek orana yakın)
+- Boğaz köprüsü: iki çelik kule arası 900 m, kule 165 m, yol 66 m yükseklikte. Ana halatlar, eğik askı halatları, korkuluk, lambalar, akan araba farları.
+- Kız Kulesi: önde sağda, kayalık küçük ada, kemerli pencereli alçak bina, kiremit çatı, kare kule, sekizgen köşk, kurşun kubbe, bayrak direği, dalgalanan Türk bayrağı.
+- Şehir hatları vapuru: 66 m, önde solda. Beyaz üst katlar, siyah gövde, sarı şerit, sarı baca, ahşap banklar, can simitleri, güvertede insanlar. Suda köpük izi bıraksın, hafif sallansın.
+- Tepede altı minareli büyük bir cami: merkez kubbe, yarım kubbeler, şerefeler, avlu. Yanında Galata Kulesi: taş gövde, seyir balkonu, konik külah.
+- Arkada tepelere yayılan binlerce ayrı ev, en az 3 farklı tip (kırma çatılı, düz çatılı su depolu, cumbalı). Her birinin rengi, yüksekliği, penceresi farklı. Aralarında çam, servi ve çınar ağaçları. En arkada pusun içinde gökdelenler.
+- 30 martı, kanat çırparak.
+
+GÖRÜNTÜ KALİTESİ (en önemli kısım; oyuncak ya da eski oyun gibi durmasın)
+- Her kareyi alt piksel kaydırarak en az 9 kez çizip ortala: pürüzsüz kenar, yumuşak gölge, hafif hareket bulanıklığı.
+- Fiziksel tabanlı malzemeler: taş örgüsü, kurşun, cam, kiremit, çelik. Pencereler duvara gömülü ve çerçeveli olsun.
+- Güneş ufkun yaklaşık 6 derece üstünde, turuncu ana ışık, mor-mavi dolgu. Yakın ve uzak için iki ayrı 4096 gölge haritası, köşe karartması.
+- Deniz: farklı boyda 30 dalganın toplamı, bakış açısına göre yansıma. Şehir, köprü ışıkları ve havai fişek suda gerçekten yansısın. Güneşin altında parlak altın yol olsun.
+- Gökyüzü: katmanlı bulutlar, alttan aydınlanan turuncu-pembe kenarlar, uzaklaştıkça artan pus.
+- HDR çalış; ışık taşması, AgX ton eşleme, çok hafif film greni ve köşe karartması ekle.
+- Renkler: gün batımı turuncusu, şeftali, mor, lacivert.
+
+KURGU PROGRAMI (3024×1890 için 2x çiz)
+- Solda medya, ortada büyük görüntüleyici, sağda düğümler, eğriler ve renk tekerlekleri, altta 9 izli zaman çizelgesi.
+- Zemin #0b0c0f, paneller #15171c. Vurgular: #ffb35c, #ff7a6b, #b58cff, #5ec8ff, #6fe0b0.
+- Bütün küçük resimler sahnenin gerçek kamera açılarından gelsin. Etiketler doğru Türkçe karakterlerle yazılsın. Gerçek bir programın adını ya da logosunu kullanma.
+
+SES
+Müzik ve efektleri de kodla üret: tuş sesi, kurulurken tempolu tıklar ve ud tınısı, patlamada derin bir vuruş, sonra dalga, martı, vapur düdüğü, ney ve havai fişek. Efektler görüntüyle aynı ana denk gelsin.
+
+ÇALIŞMA SIRASI
+1. Önce tek kare yap: gün batımında şehir, tam çözünürlükte. Kendin aç, bak, acımasızca eleştir, düzelt. Sonra bana göster ve onayımı bekle.
+2. Aynı kareyi gece ve havai fişekle yap, yine göster.
+3. Vapur ve Kız Kulesi'nin yakın planını yap. Kopuk parça, delik, havada duran nesne kalmasın.
+4. Kurgu programını yap, sonra zaman çizelgesini birleştir. Her saniyeden bir kare alıp hepsini yan yana kontrol et.
+5. Ancak bunlar iyiyse tam videoyu üret. Bitince görüntünün üstünde fazladan yazı kalmadığını ve ilk kare ile son karenin aynı olduğunu doğrula.
+Bir adım kötü görünüyorsa sonrakine geçme.

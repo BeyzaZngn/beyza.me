@@ -2,25 +2,83 @@
 Hazırlayan: Beyza Zengin (beyza.me)
 
 NASIL KULLANILIR
-1. Bilgisayarında boş bir klasör aç, Claude Code'u ya da Codex'i orada başlat. Google Chrome ve Node.js gerekiyor. Eksikse "kurmama yardım et" de.
+1. Bilgisayarında boş bir klasör aç, Claude Code'u ya da Codex'i orada başlat. Google Chrome, Node.js ve ffmpeg gerekiyor. Eksikse "kurmama yardım et" de.
 2. Aşağıdaki çizginin altındaki her şeyi kopyalayıp yapıştır.
-3. Bekle. Kareyi çizip kendisi bakıyor, düzeltip yeniden çiziyor. Bu yüzden uzun sürebilir.
-4. Sonucu beğenmezsen normal cümleyle söyle: "şerbet cam gibi duruyor", "yufkanın üstü daha çıtır olsun" gibi.
+3. Önce tek bir kare yapıp sana gösterecek. Beğenmediğin yeri normal cümleyle söyle: "şerbet cam gibi duruyor", "yufkanın üstü daha çıtır olsun" gibi.
+4. O kare iştahını açmadan videoya geçme. İşin sırrı orada.
+5. Kareyi beğenince "videoya geç" yaz. 10 saniyelik videoyu baklava.mp4 olarak bırakacak. Bilgisayarına göre uzun sürebilir, uyku modunu kapat.
 
-Bu prompt tek bir kare yaptırıyor. Önce kareyi güzelleştir, videoya sonra geç.
-Not: Herkeste biraz farklı çıkar, tek seferde kusursuz olmayabilir.
+Dikey tam ekran istersen metindeki 1080x960 yerine 1080x1920 yaz.
+Not: Herkeste biraz farklı çıkar, tek seferde kusursuz olmayabilir. Birkaç tur düzeltme iste.
 
 ----------------------------------------
 
-Gerçek bir yemek fotoğrafı gibi görünen, 3D bir baklava karesi yap. Bu, daha sonra 10 saniyelik videoya dönüşecek sahnenin tek bir karesi; şimdilik hareket istemiyorum, yalnızca en güzel anın görüntüsünü istiyorum.
+Bana gerçek bir yemek çekimi gibi görünen, 10 saniyelik, sesli bir 3D baklava videosu yap. Sıcak Gaziantep baklavasının üstüne şerbet dökülsün. İzleyen kişi bunu gerçek bir kamera çekimi sansın ve canı baklava çeksin. Her şeyi kodla sıfırdan kur.
 
-Sahne: Bakır tepside, fırından yeni çıkmış Gaziantep baklavası. Dilimler düzgün kesilmiş, yufkaları ince ve kat kat, üstleri altın renginde ve çıtır, ortalarında parlak yeşil Antep fıstığı var. Yukarıdan ince bir şerbet akışı dökülüyor, dilimlerin üstünden süzülüyor, aralarına doluyor ve parlıyor. Hafif buhar çıkıyor. Kamera yakında ve hafif yukarıdan bakıyor, arka plan yumuşakça bulanık. Işık sıcak ve yandan geliyor. Bakan kişinin canı baklava çekmeli ve bunun gerçek bir fotoğraf olduğunu sanmalı.
+1. ÖNCE TEK KARE
+Videoya hemen başlama. Önce 5. saniyenin karesini yap: şerbet akıyor, öndeki dilim parlıyor. Kareyi kendin aç, aşağıdaki kontrol listesiyle karşılaştır, düzelt, yeniden çiz. En az 6 tur yap. Sonra kareyi bana göster ve onayımı bekle. Ben "videoya geç" deyince devam et.
 
-Kurallar:
-- Her şeyi kodla sıfırdan yap. Hazır fotoğraf, video, 3D model, doku dosyası veya yapay zekâyla üretilmiş görsel kullanma. İnternetten Three.js dışında bir şey indirme.
-- Sonuç bu klasörde index.html olsun. İstersen Three.js kur ve kullan. Kendi WebGL kodunu da yazabilirsin.
-- Görüntü 1080x960 piksel. Ekranda yazı, logo veya düğme olmasın.
-- Görüntü tamamen hazır olduğunda window.hazir = true yap. Çizim en fazla 90 saniye sürsün.
-- Kareyi görmek için sayfayı gerçek ekran kartıyla Chrome'da aç, ekran görüntüsünü kare.png dosyasına kaydet ve tarayıcı hatalarını kontrol et.
-- kare.png dosyasına kendi gözünle bak, gerçek bir fotoğrafla karşılaştır ve düzelt. Bunu istediğin kadar tekrarla.
-- Yalnızca bu klasörde çalış. Soru sorma. En fazla 45 dakikan var. Bitince kare.png en iyi sonucun olsun.
+2. SAHNE
+- Yuvarlak, dövme bakır tepsi. Kenarı hafif kalkık, yüzeyinde ince çekiç izleri ve kullanılmışlıktan gelen ufak lekeler var. Dipte ince bir şerbet tabakası parlıyor.
+- Tepside düzenli kesilmiş kare dilimler. Öndeki birkaç dilim alınmış, böylece kesilmiş yan yüzler ve katlar açıkça görünüyor.
+- Arka plan koyu ve sıcak tonlu, yumuşakça bulanık bir mutfak. Dikkat çeken hiçbir eşya yok.
+- Tepsiye düşmüş birkaç yufka kırığı ve fıstık tanesi. Az olsun, dağınık durmasın.
+
+3. BAKLAVA
+- Her dilimde altta 10-12, üstte 20-25 kat yufka. Katlar kâğıt gibi ince. Her katın dalgası, kalınlığı ve ucu birbirinden farklı, aralarında yer yer ince hava boşlukları var.
+- Üst yüz DÜZ ve gevrek. Ortası çok hafif yüksek olabilir ama poğaça ya da ekmek gibi kabarmasın. En üst yufkada ince kırışıklar, kalkmış uçlar ve küçük çatlaklar olsun.
+- Renk tek düze değil: kenarlar ve kabarık yerler koyu altın, çukurlar açık bal rengi, kesik yüzler krem ile açık kahve arası. Yufka ışığı biraz geçirsin, ince uçlar arkadan ışık alınca parlasın.
+- Ortada kalın bir Antep fıstığı katmanı. Taneler farklı boyda ve köşeli, parlak yeşil, aralarında tek tük morumsu kabuk var. Yeşil top gibi durmasın.
+- Her dilimin üstünde ortada bir tutam ince çekilmiş fıstık.
+- Dilimler birbirinin kopyası olmasın: her birinin katları, rengi ve duruşu biraz değişsin.
+
+4. ŞERBET
+- Açık bal renginde, saydam ve koyu kıvamlı. Su gibi sıçramasın, cam ya da plastik gibi sert durmasın.
+- Yukarıdan ince bir ip gibi iniyor, aşağı indikçe inceliyor, hafifçe salınıyor. Yüzeye değdiği yerde kıvrılıp küçük bir tümsek yapıyor, sonra yayılıyor.
+- Üst yüzde çukurları izleyerek ilerliyor, kenara gelince duruyor, birikiyor ve yavaşça aşağı süzülüyor. Katların arasına giriyor, değdiği yufkayı koyulaştırıp parlatıyor.
+- Yan yüzde 3-5 ayrı süzülme olsun. Hızları ve kalınlıkları farklı, uçlarında yuvarlak bir damla var.
+- Dipteki şerbete damla düşünce yumuşak, küçük bir halka yayılıyor.
+- Islanan yer ıslak kalsın. Islaklık zamanla artsın, hiç geri gitmesin.
+
+5. IŞIK VE KAMERA
+- Ana ışık yandan ve biraz arkadan gelen sıcak pencere ışığı. Karşıdan çok zayıf bir dolgu ışığı var. Şerbette ve yufka uçlarında belirgin, küçük parlamalar olsun.
+- Gölgeler yumuşak, dilimlerin arası ve altı koyu. Hiçbir yer bembeyaz patlamasın, hiçbir yer simsiyah kaybolmasın.
+- Yakın çekim yemek objektifi hissi: öndeki dilim net, arkası yumuşakça bulanık.
+- Kamera yavaş ve tek harekette kalsın. Titreme, zıplama ve hızlı yakınlaşma yok.
+- Buhar ince ve seyrek, arkadan ışık aldığı yerde görünüyor. Sis gibi kaplamasın.
+
+6. 10 SANİYENİN AKIŞI
+- 0,0-1,5: Daha ilk karede şerbet akıyor ve öndeki dilime değiyor. Boş bekleme yok. Çok yakın çekim.
+- 1,5-4,0: Şerbet üst yüze yayılıyor, yufka parlamaya başlıyor. Kamera yavaşça sağa dönüyor.
+- 4,0-7,0: Şerbet kenardan taşıyor, katların arasından süzülüyor. Kamera biraz alçalıyor, katlar ve fıstık iyice görünüyor. Videonun en güzel anı burası.
+- 7,0-8,5: Akış inceliyor ve kesiliyor, son damla düşüyor.
+- 8,5-10,0: Kamera biraz uzaklaşıyor, parlayan tepsi görünüyor, buhar yükseliyor.
+
+7. SES
+Sesi de kodla üret, hazır ses kullanma: sıcak baklavaya değen şerbetin hafif cızırtısı, koyu akış sesi, sondaki tek damla, çok kısık bir mutfak uğultusu. Cızırtı şerbetin değdiği anda başlasın, akış kesilince azalsın. Müzik ve konuşma yok.
+
+8. TEKNİK KURALLAR
+- Hazır fotoğraf, video, 3D model, doku, ses dosyası veya yapay zekâyla üretilmiş görsel kullanma. Three.js ve tarayıcıyı süren bir araç dışında internetten bir şey indirme.
+- Sahne tek bir index.html dosyasında olsun. İstersen Three.js, istersen kendi WebGL kodunu kullan.
+- Görüntü 1080x960, saniyede 30 kare, tam 300 kare.
+- Her kareyi yalnızca kare numarasından hesapla: window.ciz(n) çağrılınca n numaralı kare çizilsin, bitince window.hazir = true olsun. Aynı numara her zaman aynı görüntüyü versin. Rastgelelik sabit bir tohumdan gelsin, yoksa görüntü titrer.
+- Bir kare en fazla 4 saniyede çizilsin. Sığmıyorsa önce görünmeyen ayrıntıyı azalt, öndeki dilimin kalitesini koru.
+- Kumlanma kalmasın. Kareden kareye kıpırdayan nokta, parlayıp sönen piksel olmasın.
+- Ekranda yazı, logo, düğme, el veya insan olmasın.
+- Kareleri gerçek ekran kartıyla Chrome'da çiz, PNG olarak kaydet, ffmpeg ile sesle birleştirip baklava.mp4 yap (H.264, yuv420p).
+
+9. KONTROL LİSTESİ
+Her turda kareyi gerçek bir baklava fotoğrafı gibi düşünüp acımasızca bak:
+- Üstü kabarıp ekmeğe ya da poğaçaya benzemiş mi? Düzleştir.
+- Şerbet cam çubuk gibi mi? Yumuşat, rengini bala yaklaştır, kıvamını koyulaştır.
+- Katlar çizgili kutu gibi mi? Her katın ucunu ayrı ayrı boz.
+- Fıstık plastik boncuk gibi mi? Köşelendir, rengini değiştir, parlaklığını azalt.
+- Yufka soluk ya da kuru mu? Altın rengini ve ıslak parlamayı artır.
+- Görüntü kumlu ya da fazla bulanık mı? Öndeki dilim net olsun.
+- Küçültüp telefonda bakınca ilk saniyede "baklava" deniyor mu?
+
+10. VİDEOYU TESLİM ETMEDEN
+- Bütün videoyu çizmeden önce 0, 1,5, 3, 5, 7, 8,5 ve 9,9. saniyelerin karelerini yan yana koy ve bak.
+- Sonra art arda 10 kare çiz, titreme ya da zıplama var mı kontrol et.
+- Videoyu birleştirince süresinin 10 saniye, kare sayısının 300 olduğunu ve sesin bulunduğunu doğrula. Hata varsa düzeltip yeniden çiz.
+- Bitince dosyanın yerini ve toplam ne kadar sürdüğünü söyle. Emin olmadığın bir şey varsa onu da açıkça yaz.

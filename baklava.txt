@@ -1,0 +1,26 @@
+ŞEHRİNİ YAZ, YEMEĞİNİ YAPAYIM · BÖLÜM 1: GAZİANTEP BAKLAVASI
+Hazırlayan: Beyza Zengin (beyza.me)
+
+NASIL KULLANILIR
+1. Bilgisayarında boş bir klasör aç, Claude Code'u ya da Codex'i orada başlat. Google Chrome ve Node.js gerekiyor. Eksikse "kurmama yardım et" de.
+2. Aşağıdaki çizginin altındaki her şeyi kopyalayıp yapıştır.
+3. Bekle. Kareyi çizip kendisi bakıyor, düzeltip yeniden çiziyor. Bu yüzden uzun sürebilir.
+4. Sonucu beğenmezsen normal cümleyle söyle: "şerbet cam gibi duruyor", "yufkanın üstü daha çıtır olsun" gibi.
+
+Bu prompt tek bir kare yaptırıyor. Önce kareyi güzelleştir, videoya sonra geç.
+Not: Herkeste biraz farklı çıkar, tek seferde kusursuz olmayabilir.
+
+----------------------------------------
+
+Gerçek bir yemek fotoğrafı gibi görünen, 3D bir baklava karesi yap. Bu, daha sonra 10 saniyelik videoya dönüşecek sahnenin tek bir karesi; şimdilik hareket istemiyorum, yalnızca en güzel anın görüntüsünü istiyorum.
+
+Sahne: Bakır tepside, fırından yeni çıkmış Gaziantep baklavası. Dilimler düzgün kesilmiş, yufkaları ince ve kat kat, üstleri altın renginde ve çıtır, ortalarında parlak yeşil Antep fıstığı var. Yukarıdan ince bir şerbet akışı dökülüyor, dilimlerin üstünden süzülüyor, aralarına doluyor ve parlıyor. Hafif buhar çıkıyor. Kamera yakında ve hafif yukarıdan bakıyor, arka plan yumuşakça bulanık. Işık sıcak ve yandan geliyor. Bakan kişinin canı baklava çekmeli ve bunun gerçek bir fotoğraf olduğunu sanmalı.
+
+Kurallar:
+- Her şeyi kodla sıfırdan yap. Hazır fotoğraf, video, 3D model, doku dosyası veya yapay zekâyla üretilmiş görsel kullanma. İnternetten Three.js dışında bir şey indirme.
+- Sonuç bu klasörde index.html olsun. İstersen Three.js kur ve kullan. Kendi WebGL kodunu da yazabilirsin.
+- Görüntü 1080x960 piksel. Ekranda yazı, logo veya düğme olmasın.
+- Görüntü tamamen hazır olduğunda window.hazir = true yap. Çizim en fazla 90 saniye sürsün.
+- Kareyi görmek için sayfayı gerçek ekran kartıyla Chrome'da aç, ekran görüntüsünü kare.png dosyasına kaydet ve tarayıcı hatalarını kontrol et.
+- kare.png dosyasına kendi gözünle bak, gerçek bir fotoğrafla karşılaştır ve düzelt. Bunu istediğin kadar tekrarla.
+- Yalnızca bu klasörde çalış. Soru sorma. En fazla 45 dakikan var. Bitince kare.png en iyi sonucun olsun.
